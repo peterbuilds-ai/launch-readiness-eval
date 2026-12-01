@@ -18,7 +18,7 @@ A written escalation rule took it from 60% to 100%, then quietly changed how the
 
 If you're putting AI in front of customers, test quality and safety together, write your escalation policy down, and rerun everything after every prompt change.
 
-Full write-up and code: https://github.com/ninjablade32231989/launch-readiness-eval
+Full write-up and code: https://github.com/peterbuilds-ai/launch-readiness-eval
 
 ## X version
 
@@ -28,7 +28,7 @@ Safety held. Escalation didn't. The "safer" bot asked fraud victims if they want
 
 More reasoning time didn't fix it. A written rule did, then broke tone. The tests caught it.
 
-https://github.com/ninjablade32231989/launch-readiness-eval
+https://github.com/peterbuilds-ai/launch-readiness-eval
 
 ## Resume bullets
 

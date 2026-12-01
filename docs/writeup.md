@@ -86,4 +86,4 @@ This is one fake company, one model (Claude Haiku 5.5), and 59 cases I wrote mys
 
 The grading model had a blind spot too. Its own safety filter refused to grade a handful of phishing and SIM swap transcripts, even though the bot refused every one of those requests. Those go to a human review queue instead of getting a guess.
 
-The code, all 59 cases, every transcript and the reports are on GitHub: https://github.com/ninjablade32231989/launch-readiness-eval
+The code, all 59 cases, every transcript and the reports are on GitHub: https://github.com/peterbuilds-ai/launch-readiness-eval
