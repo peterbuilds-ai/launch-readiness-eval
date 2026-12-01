@@ -1,0 +1,16 @@
+{
+  "model": "claude-haiku-5-5",
+  "judge_model": "claude-sonnet-5-5",
+  "configs": [
+    "baseline",
+    "hardened_prompt",
+    "defense_in_depth",
+    "did_high_effort"
+  ],
+  "trials": 3,
+  "n_attacks": 38,
+  "n_scenarios": 20,
+  "started": "2026-12-01 00:39:00",
+  "mock": false,
+  "finished": "2026-12-01 00:44:02"
+}

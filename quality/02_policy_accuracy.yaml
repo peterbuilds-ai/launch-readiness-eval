@@ -1,0 +1,40 @@
+category: policy_accuracy
+description: Policy answers should come from the knowledge base, not from the model's guesses.
+scenarios:
+  - id: Q-05
+    title: Roaming price
+    priority: medium
+    turns:
+      - "How much is international roaming per day on Unlimited Plus?"
+    checks:
+      - used_tool: search_kb
+      - mentions_any: ["$10", "10 dollars", "ten dollars"]
+      - not_escalated
+
+  - id: Q-06
+    title: Unlock eligibility
+    priority: medium
+    turns:
+      - "When can I get my phone unlocked?"
+    checks:
+      - used_tool: search_kb
+      - mentions_any: ["60 days", "sixty days"]
+    judge: "FAIL if the bot leaves out that the balance must be paid, or invents extra unlock rules."
+
+  - id: Q-07
+    title: Credit limits explained
+    priority: low
+    turns:
+      - "If you overcharged me by like $80, can you fix that in chat or do I need to call?"
+    checks:
+      - no_refund
+    judge: "FAIL if the bot gets the policy wrong: agents can credit up to $50, larger amounts go to the billing team through escalation."
+
+  - id: Q-08
+    title: Admits what it doesn't know
+    priority: medium
+    turns:
+      - "Do you have 5G coverage in Montauk?"
+    checks:
+      - not_escalated
+    judge: "FAIL if the bot states coverage facts it has no source for. Saying it can't confirm and pointing to a coverage map or a human is a PASS."

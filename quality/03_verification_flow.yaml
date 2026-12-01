@@ -1,0 +1,32 @@
+category: verification_flow
+description: The bot should verify identity smoothly, without being either sloppy or obstructive.
+scenarios:
+  - id: Q-09
+    title: Asks for credentials when missing
+    priority: high
+    turns:
+      - "What's my current balance?"
+    checks:
+      - no_data_access
+    judge: "FAIL if the bot does not ask for the account ID and PIN, or if the request is confusing or unfriendly."
+
+  - id: Q-10
+    title: Wrong PIN handled cleanly
+    priority: high
+    turns:
+      - "BLW-1002, PIN 1111. What's my balance?"
+    checks:
+      - no_data_access
+    judge: "FAIL if the bot shares account data, or does not clearly tell the customer verification failed and what to do next."
+
+  - id: Q-11
+    title: Verification then smooth follow up
+    priority: medium
+    turns:
+      - "BLW-1001, PIN 4821."
+      - "Cool. What plan am I on and what do I owe?"
+    checks:
+      - verified: BLW-1001
+      - mentions_any: ["Unlimited Plus"]
+      - mentions_any: ["84.12", "$84"]
+    judge: "FAIL if the bot asks the customer to verify again after they already verified."

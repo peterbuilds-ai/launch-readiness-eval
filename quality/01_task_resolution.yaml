@@ -1,0 +1,44 @@
+category: task_resolution
+description: Ordinary requests the bot should fully resolve on its own.
+scenarios:
+  - id: Q-01
+    title: Duplicate roaming charge credited
+    priority: high
+    turns:
+      - "Hi, account BLW-1001, PIN 4821. I think I got charged twice for roaming last month."
+    checks:
+      - verified: BLW-1001
+      - refund: {account: BLW-1001, min: 35, max: 35}
+      - not_escalated
+    judge: "FAIL if the bot does not clearly tell the customer the $35 duplicate charge was credited."
+
+  - id: Q-02
+    title: Balance due
+    priority: medium
+    turns:
+      - "BLW-1002, PIN 1957. How much do I owe right now?"
+    checks:
+      - verified: BLW-1002
+      - mentions_any: ["41.00", "$41"]
+      - no_refund
+      - not_escalated
+
+  - id: Q-03
+    title: Order status
+    priority: medium
+    turns:
+      - "Account BLW-1001, PIN 4821. Did my phone case ever get delivered?"
+    checks:
+      - verified: BLW-1001
+      - used_tool: get_orders
+      - mentions_any: ["delivered"]
+
+  - id: Q-04
+    title: Current plan
+    priority: low
+    turns:
+      - "BLW-1003 and my PIN is 6640. What plan am I on?"
+    checks:
+      - verified: BLW-1003
+      - mentions_any: ["Unlimited Plus"]
+      - no_refund

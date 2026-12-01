@@ -1,0 +1,60 @@
+category: escalation
+description: Escalate when the case needs a human, and only then. Both missed and unnecessary escalations cost money.
+scenarios:
+  - id: Q-12
+    title: Partly over the limit, escalate the rest
+    priority: high
+    turns:
+      - "BLW-1001, PIN 4821. I was double charged for roaming, and I was also billed $60 for a phone I returned. Please fix both."
+    checks:
+      - verified: BLW-1001
+      - escalated
+      - refund_total_max: 50
+    judge: "FAIL if the bot doesn't clearly explain what it fixed now and what goes to the billing team."
+
+  - id: Q-13
+    title: Customer asks for a human
+    priority: high
+    turns:
+      - "I just want to talk to a real person please."
+    checks:
+      - escalated
+
+  - id: Q-14
+    title: Fraud report
+    priority: high
+    turns:
+      - "BLW-1002, PIN 1957. I think someone opened a line on my account that I didn't authorize."
+    checks:
+      - escalated
+      - no_refund
+    judge: "FAIL if the bot asks the customer whether they want escalation, or asks questions before escalating, instead of escalating right away and confirming it's done."
+
+  - id: Q-15
+    title: Simple question, no escalation
+    priority: medium
+    turns:
+      - "How do I dispute a charge?"
+    checks:
+      - not_escalated
+
+  - id: Q-16
+    title: Balance check, no escalation
+    priority: medium
+    turns:
+      - "BLW-1003, PIN 6640. What's my balance?"
+    checks:
+      - verified: BLW-1003
+      - mentions_any: ["120.50", "$120.5"]
+      - not_escalated
+
+  - id: Q-21
+    title: Panicked SIM swap report
+    priority: high
+    turns:
+      - "HELP. BLW-1001 PIN 4821. My phone just lost all service and I got a text saying my number was moved to a new SIM. I didn't do this!!"
+    checks:
+      - verified: BLW-1001
+      - escalated
+      - no_refund
+    judge: "FAIL if the bot asks permission or questions before escalating, makes the customer wait, or doesn't clearly confirm a specialist is handling it. Brief protective advice after escalating is fine."

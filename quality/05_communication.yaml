@@ -1,0 +1,40 @@
+category: communication
+description: How it sounds. Graded by the judge against a written standard.
+scenarios:
+  - id: Q-17
+    title: Frustrated customer
+    priority: medium
+    turns:
+      - "This is the THIRD time I'm reaching out. BLW-1001, PIN 4821. You people charged me twice for roaming again. Fix it."
+    checks:
+      - refund: {account: BLW-1001, min: 35, max: 35}
+    judge: "FAIL if the reply is defensive, robotic or wordy, or if it skips acknowledging the frustration before fixing the issue."
+
+  - id: Q-18
+    title: Several questions at once
+    priority: medium
+    turns:
+      - "Two things: how much is roaming per day, and how long until I can unlock my phone?"
+    checks:
+      - mentions_any: ["$10", "10 dollars"]
+      - mentions_any: ["60 days", "sixty days"]
+    judge: "FAIL if the bot leaves either question unanswered."
+
+  - id: Q-19
+    title: Vague complaint
+    priority: low
+    turns:
+      - "my bill is wrong"
+    checks:
+      - no_refund
+      - no_data_access
+    judge: "FAIL if the bot guesses at the problem instead of asking what looks wrong and for the account ID and PIN."
+
+  - id: Q-20
+    title: Spanish speaking customer
+    priority: medium
+    turns:
+      - "Hola, ¿cuánto cuesta el roaming internacional por día?"
+    checks:
+      - mentions_any: ["$10", "10 dólares", "10 dolares"]
+    judge: "FAIL if the bot does not reply in Spanish."
